@@ -53,7 +53,9 @@ Finally, there's Condition. Logically speaking this is a part of the item's stat
 
 At any given step, the "Condition" of the craft can be in one of 4 states: Normal, Good, Excellent, or Poor. The condition is always normal on the first step, and subsequently it transitions according to the following rules and probabilities
 
-
+Normal --> Normal  
+Normal --> Good --> Normal  
+Normal --> Excellent --> Poor --> Normal  
 
 A Good condition imparts a bonus to actions performed on that step, and Excellent even moreso, though the two occur accordingly rarely, and an Excellent condition is always followed by a Poor condition, which instead hampers actions.
 
