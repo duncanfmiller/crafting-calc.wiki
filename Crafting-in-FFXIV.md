@@ -26,12 +26,9 @@ The item's stats are much more dynamic, changing throughout the crafting process
 * **Durability** - starts out at some fixed value at the beginning of the crafting session, and is decreased by most actions. If at any point the durability is 0 or less and the Progress Goal has NOT been reached, the craft automatically fails
 * **Quality Goal** - the amount of quality needed for a 100% probability that the resulting item will be High Quality
 * **Current Quality** - the amount of quality currently achieved by the player. Unlike with Progress, the initial quality will be higher than zero depending on how many of the contributing ingredients are themselves High Quality
-* **Player Buffs** - power-ups that the player has during the crafting session. These are largely unimportant on their own, as they only seem to matter insomuch as they boost the other player stats, but it's possible that certain calculations take them into account specially.
 * **Brand** - each craftable item is associated with either one or two of several elemental affinities - water, wind, fire, ice, earth, and lightning. This has little bearing but for a few actions that take it into account
 
 # Actions
-For a list of the actions the program currently accounts for, see ((here))
-
 Actions make up the individual steps of a crafting recipe. Most of them require some amount of CP to execute
 
 While the actions in-game aren't divvied up into any particular categories, I find it helpful to categorize them as follows:
@@ -51,11 +48,11 @@ These are modifiers that endure for several turns, influencing the actions perfo
 # Condition
 Finally, there's Condition. Logically speaking this is a part of the item's stats, but mechanically it can't be influenced by the player's actions and largely can't be played around due to its random nature.
 
-At any given step, the "Condition" of the craft can be in one of 4 states: Normal, Good, Excellent, or Poor. The condition is always normal on the first step, and subsequently it transitions according to the following rules and probabilities
+At any given step, the "Condition" of the craft can be in one of 4 states: Normal, Good, Excellent, or Poor. The condition is always normal on the first step of a crafting session, and subsequently it transitions according to the following rules.
 
-Normal --> Normal  
-Normal --> Good --> Normal  
-Normal --> Excellent --> Poor --> Normal  
+Normal --(65%)--> Normal  
+Normal --(25%)--> Good --> Normal  
+Normal --(10%)--> Excellent --> Poor --> Normal  
 
 A Good condition imparts a bonus to actions performed on that step, and Excellent even moreso, though the two occur accordingly rarely, and an Excellent condition is always followed by a Poor condition, which instead hampers actions.
 
