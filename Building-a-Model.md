@@ -6,13 +6,13 @@ This needs to hold all relevant information about the world, namely anything hav
 * Player craftsmanship
 * Player control
 * Player max CP
-
+---
 * Item Level
 * Item max progress
 * Item max quality
 * Item max durability
 * Item brand
-
+---
 * Current item level
 * Current CP
 * Current progress
@@ -41,6 +41,6 @@ That's not all, however; what makes this minigame fun is that actions can have a
 # Buffs
 While these are technically just a part of the game state, they warrant some discussion - namely about where and how they should affect the game. There are two possible ways of doing it: have them directly modify the game state after an action, or have them modify the actions themselves so that the actions modify the game state directly.
 
-There are pros and cons to each approach, but the unfortunate reality is that it's inconvenient to use just one or the other. Many buffs affect the game state *through* actions in such a way that it would be annoyingly difficult to try and achieve the same result through two independent actions. On the other hand, some buffs affect the game state in such unusual ways that the interface from buff to action to state would have to be massively bloated to account for it all. Of course then, like with actions, there are the special buffs that require custom tailoring to work properly in the first place, complicating matters further.
+There are pros and cons to each approach, but the unfortunate reality is that it's inconvenient to use just one or the other. Many buffs affect the game state *through* actions in such a way that it would be annoyingly difficult to try and achieve the same result through two independent actions. On the other hand, some buffs affect the game state in such *novel* ways that the chain of interfaces from buff, to action, to state would have to be massively bloated to account for it all. Of course then, like with actions, there are the special buffs that require custom tailoring to work properly in the first place, complicating matters further.
 
 The best solution is probably one that simply uses both methods to varying degrees. It may be less ideologically "pure," but it will be a lot easier to get it working and have it work *correctly*.
